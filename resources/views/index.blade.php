@@ -3,7 +3,7 @@
 @section('title', 'Home - DE-FORT Tech and Health')
 
 @section('content')
-<section class="container-fullwidth row justify-content-between w-100 m-0 mb-md-5 p-0 reveal">
+<section class="container-fullwidth row justify-content-between w-100 m-0 mb-md-5 p-0 reveal" id="herosection" style="background-image: linear-gradient(to right, rgba(255,255,255,.95), rgba(255,255,255,.85) 50%, rgba(255,255,255,.2)), url('{{ asset('images/background.webp') }}');">
     <div class="h-100 col-lg-8 col-8 mt-3 d-flex flex-shrink-1 reveal">
         <div class="h-100 pt-5 px-2 px-md-5 mt-5">
             <div class="section-subtitle mb-5" style="font-stretch: expanded;">
@@ -16,29 +16,17 @@
             </div>
         </div>
     </div>
-    <div class="col-lg-4 col-4 mt-5 reveal d-flex justify-content-center">
-        <div class="mt-5" style="height: 10.75rem;">
-            <div class="image-wrapper h-100 reveal" style="aspect-ratio: 2402/2572 !important;">
-                <img src="{{asset('images/homepage/hero.jpeg')}}" class="img-fluid" alt="DE-FORT" style="object-fit:contain; height:100%; width:100%; border-radius: 10%; border: 10px solid #bbd4ff;">
-            </div>
-        </div>
-    </div>
 </section>
 
 <section class="container-fullwidth py-lg-5 mt-lg-5 px-md-5 px-3 reveal">
-    <div class="w-100 mt-md-5 mt-4">
+    <div class="w-100 mt-md-3 mt-4">
         <div class="row align-items-center justify-content-center">
-            <!-- Diamond Image Column -->
-            <div class="col-lg-4">
-                <div class="outer-diamond m-3 bg-white p-3 rounded">
-                    <div class="diamond-container mx-auto">
-                        <div class="diamond-inner">
-                            <img src="{{ asset('images/homepage/diamond.jpeg') }}"
-                                class="img-fluid"
-                                alt="Engineering and Health Services">
+            <div class="col-lg-4 col-12 d-flex justify-content-center">
+                    <div class="about-image">
+                        <div class="image-wrapper h-100 reveal" style="aspect-ratio: 2402/2572 !important;">
+                            <img src="{{asset('images/homepage/hero.jpeg')}}" class="img-fluid" alt="DE-FORT" style="object-fit:contain; height:100%; width:100%; border-radius: 10%; border: 10px solid #bbd4ff;">
                         </div>
                     </div>
-                </div>
             </div>
 
             <div class="col-12 col-lg-6">
