@@ -10,60 +10,14 @@
     height: 20.75rem;
 }
 
-@media (max-width: 991.98px) {
-    .navbar-collapse {
-        background-color: var(--bs-primary);
-    }
+.services-track {
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+}
 
-    .outer-diamond {
-        float: right;
-        height: 15.5rem !important;
-        width: 15.5rem !important;
-        position: absolute;
-        right: 5%;
-        bottom: 10%;
-    }
-
-    * {
-        font-size: small !important;
-    }
-
-    h1,
-    h1 span,
-    h1 p,
-    h1 p span {
-        font-size: 1.75rem !important;
-    }
-
-    p span {
-        font-size: medium !important;
-    }
-
-    p .keepsmall {
-        font-size: small !important;
-    }
-
-    #rotatewrapper {
-        right: -3rem !important;
-        top: -16.8rem !important;
-
-    }
-
-    #rotatedDivs #rotatedTop {
-        width: 7.5rem !important;
-    }
-
-    #rotatedDivs #rotatedBottom {
-        width: 7.5rem !important;
-    }
-    #rotatedimg {
-        width: 7.5rem !important;
-        height: 7.5rem !important;
-    }
-    .about-image{
-        height: 15rem;
-        margin-bottom: 3rem;
-    }
+.services-slide {
+    scroll-snap-align: start;
 }
 
 html,
@@ -173,6 +127,62 @@ a {
     z-index: -5;
     right: -2rem;
     top: -14.7rem;
+}
+
+@media (max-width: 991.98px) {
+    .navbar-collapse {
+        background-color: var(--bs-primary);
+    }
+
+    .outer-diamond {
+        float: right;
+        height: 15.5rem !important;
+        width: 15.5rem !important;
+        position: absolute;
+        right: 5%;
+        bottom: 10%;
+    }
+
+    * {
+        font-size: small !important;
+    }
+
+    h1,
+    h1 span,
+    h1 p,
+    h1 p span {
+        font-size: 1.75rem !important;
+    }
+
+    p span {
+        font-size: medium !important;
+    }
+
+    p .keepsmall {
+        font-size: small !important;
+    }
+
+    #rotatewrapper {
+        right: -3rem !important;
+        top: -16.8rem !important;
+
+    }
+
+    #rotatedDivs #rotatedTop {
+        width: 7.5rem !important;
+    }
+
+    #rotatedDivs #rotatedBottom {
+        width: 7.5rem !important;
+    }
+    #rotatedimg {
+        width: 7.5rem !important;
+        height: 7.5rem !important;
+    }
+    .about-image{
+        height: 15rem;
+        margin-bottom: 3rem;
+    }
 }
 
 @media (min-width: 992px) and (max-width: 1375px) {

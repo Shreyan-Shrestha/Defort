@@ -64,33 +64,35 @@
     </div>
 </section>
 
-<section id="services" class="w-100 px-md-5 px-3 pt-5 mt-5">
-    <div class="row reveal g-4 justify-content-center">
-        @foreach($services as $service)
-        <div class="col-6 col-md-4 reveal">
-            <div class="card h-100 border-0 text-start shadow-sm" style="background-color: #f1f6ff;">
-                <div class="card-body d-flex flex-column justify-content-between p-3">
-                    <div>
-                        <div class="mb-4">
-                            @if($service->image)
-                            <img src="{{ asset($service->image) }}" alt="{{ $service->title }}" class="img-fluid image-top rounded" style="max-height: 13rem; width:100%; object-fit: cover;">
-                            @else
-                            <div class="d-flex justify-content-center align-items-center" style="height: 12rem; background-color: #dae9ff;">
-                                <img src="https://placehold.co/600x400?text={{ urlencode($service->title) }}" alt="{{ $service->title }}" class="img-fluid">
+@if($services->isNotEmpty())
+<section id="services" class="w-100 px-md-5 px-2 pt-5 mt-5">
+    <div class="d-flex align-items-center gap-2 gap-md-3 reveal">
+        <button type="button" class="btn btn-outline-primary rounded-circle flex-shrink-0 services-prev" aria-label="Previous">&larr;</button>
+
+        <div class="flex-grow-1 overflow-hidden">
+            <div class="services-track row gx-4 flex-nowrap overflow-auto py-2">
+                @foreach($services as $service)
+                <div class="services-slide col-6 col-lg-4">
+                    <div class="card h-100 border-0 text-start shadow-sm" style="background-color: #f1f6ff;">
+                        <div class="card-body p-3">
+                            <div class="ratio ratio-4x3 mb-4">
+                                <img src="{{ $service->image ? asset($service->image) : 'https://placehold.co/600x400?text=' . urlencode($service->title) }}"
+                                     alt="{{ $service->title }}"
+                                     class="w-100 h-100 object-fit-cover rounded">
                             </div>
-                            @endif
+                            <h5 class="card-title fw-bold text-primary mb-3">{{ $service->title }}</h5>
+                            <p class="card-text small text-muted mb-0">{{ $service->description }}</p>
                         </div>
-                        <h5 class="card-title fw-bold text-primary mb-3">{{ $service->title }}</h5>
-                        <p class="card-text small text-muted mt-auto mb-0">
-                            {{ $service->description }}
-                        </p>
                     </div>
                 </div>
+                @endforeach
             </div>
         </div>
-        @endforeach
+
+        <button type="button" class="btn btn-outline-primary rounded-circle flex-shrink-0 services-next" aria-label="Next">&rarr;</button>
     </div>
 </section>
+@endif
 
 <section class="w-100 column px-md-5 px-3 my-5" id="process">
     <div class=" d-flex flex-column justify-content-center align-items-center reveal">
@@ -114,8 +116,8 @@
                     <h4>1</h4>
                 </span>
                 <h4 class="text-primary mb-3">Project Discovery & Planning</h4>
-                <p class="medium text-muted">We begin by understanding your vision, requirements, and project objectives. 
-                    Through site assessments, feasibility studies, and strategic planning, we establish a clear direction, 
+                <p class="medium text-muted">We begin by understanding your vision, requirements, and project objectives.
+                    Through site assessments, feasibility studies, and strategic planning, we establish a clear direction,
                     scope, and budget for your project.</p>
             </div>
         </div>
@@ -126,8 +128,8 @@
                     <h4>2</h4>
                 </span>
                 <h4 class="text-primary mb-3 p-0">Design & Engineering</h4>
-                <p class="medium text-muted p-0">Our architects and engineers transform ideas into practical, buildable solutions. 
-                    We develop detailed designs and technical plans, focusing on structural integrity, functionality, safety, and 
+                <p class="medium text-muted p-0">Our architects and engineers transform ideas into practical, buildable solutions.
+                    We develop detailed designs and technical plans, focusing on structural integrity, functionality, safety, and
                     cost efficiency.</p>
             </div>
             <div class="col-6 ms-4 ps-5 d-flex row text-start column1 d-flex justify-content-start align-items-center column2">
@@ -144,7 +146,7 @@
                     <h4>3</h4>
                 </span>
                 <h4 class="text-primary mb-3">Execution & Construction</h4>
-                <p class="medium text-muted">We bring the approved designs to life through coordinated construction and 
+                <p class="medium text-muted">We bring the approved designs to life through coordinated construction and
                     project execution. Our team manages resources, site activities, and construction standards to support
                     efficient and quality-driven delivery.</p>
             </div>
@@ -156,8 +158,8 @@
                     <h4>4</h4>
                 </span>
                 <h4 class="text-primary mb-3 p-0">Quality Control & Project Oversight</h4>
-                <p class="medium text-muted p-0">We monitor project progress, workmanship, and compliance with approved plans and safety 
-                    requirements. Through regular inspections and coordinated supervision, we maintain quality and address project 
+                <p class="medium text-muted p-0">We monitor project progress, workmanship, and compliance with approved plans and safety
+                    requirements. Through regular inspections and coordinated supervision, we maintain quality and address project
                     challenges proactively.</p>
             </div>
             <div class="col-6 ms-4 ps-5 d-flex row text-start column1 d-flex justify-content-start align-items-center column2">
@@ -174,8 +176,8 @@
                     <h4>5</h4>
                 </span>
                 <h4 class="text-primary mb-3">Completion & Handover</h4>
-                <p class="medium text-muted">We complete final inspections, address outstanding requirements, and prepare the project 
-                    for handover. Relevant documentation and project information are provided to support a smooth transition to 
+                <p class="medium text-muted">We complete final inspections, address outstanding requirements, and prepare the project
+                    for handover. Relevant documentation and project information are provided to support a smooth transition to
                     occupancy or operation.</p>
             </div>
         </div>
